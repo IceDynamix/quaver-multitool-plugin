@@ -339,15 +339,32 @@ do -- Drain Time
         local percent = DRAIN_LEN / DRAIN_TOTAL * 100.0
         local full_percent = DRAIN_LEN / map.TrackLength * 100.0
 
-        imgui.Text(string.format(
-            "%s / %s (%s)",
-            osu_ts.timeString(DRAIN_LEN),
-            osu_ts.timeString(DRAIN_TOTAL),
-            osu_ts.timeString(map.TrackLength)
-        ))
+        imgui.Columns(4)
+        imgui.Separator()
+        imgui.NextColumn()
+        imgui.Text("Time"); imgui.NextColumn()
+        imgui.Text("Missing"); imgui.NextColumn()
+        imgui.Text("%%"); imgui.NextColumn()
+        imgui.Separator()
 
-        imgui.Text(string.format("%.2f", percent) .. "%% (" .. string.format("%.2f", full_percent) .. "%%)")
+        imgui.Text("Current"); imgui.NextColumn()
+        imgui.Text(osu_ts.timeString(DRAIN_LEN)); imgui.NextColumn()
+        imgui.NextColumn()
+        imgui.NextColumn()
 
+        imgui.Text("Drain"); imgui.NextColumn()
+        imgui.Text(osu_ts.timeString(DRAIN_TOTAL)); imgui.NextColumn()
+        imgui.Text(osu_ts.timeString(DRAIN_TOTAL - DRAIN_LEN)); imgui.NextColumn()
+        imgui.Text(string.format("%.2f", percent) .. "%%"); imgui.NextColumn()
+
+        imgui.Text("Total"); imgui.NextColumn()
+        imgui.Text(osu_ts.timeString(map.TrackLength)); imgui.NextColumn()
+        imgui.Text(osu_ts.timeString(map.TrackLength - DRAIN_LEN)); imgui.NextColumn()
+        imgui.Text(string.format("%.2f", full_percent) .. "%%"); imgui.NextColumn()
+
+
+        imgui.Columns(1)
+        imgui.Separator()
 
         drain.draw_table()
     end
@@ -384,6 +401,7 @@ do -- Drain Time
             imgui.NextColumn()
         end
         imgui.Columns(1)
+        imgui.Separator()
     end
 
     function drain.compute()
